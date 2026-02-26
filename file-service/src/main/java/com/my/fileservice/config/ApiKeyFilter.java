@@ -36,7 +36,7 @@ public class ApiKeyFilter extends OncePerRequestFilter {
 
         try {
             ResponseEntity<Void> result = apiKeyClient.validate(apiKey);
-            log.info("Validate response status: {}", result.getStatusCode());
+
             if (result.getStatusCode().is2xxSuccessful()) {
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(apiKey, null, List.of());
@@ -47,7 +47,7 @@ public class ApiKeyFilter extends OncePerRequestFilter {
                 response.getWriter().write("Invalid API key");
             }
         } catch (Exception e) {
-            log.error("Error calling api-key-service: {}", e.getMessage(), e);
+
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Invalid API key");
         }

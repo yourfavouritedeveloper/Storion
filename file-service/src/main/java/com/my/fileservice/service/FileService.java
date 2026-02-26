@@ -6,7 +6,6 @@ import com.my.fileservice.dto.FileUploadRequest;
 import com.my.fileservice.dto.FileUploadResponse;
 import com.my.fileservice.mapper.FileMapper;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -20,14 +19,12 @@ public class FileService {
     private final MinioStorageService minioStorageService;
 
 
-    @Value("${minio.bucket}")
-    private String bucketName;
 
     public FileUploadResponse upload(FileUploadRequest request) {
 
         try {
 
-            String objectName = UUID.randomUUID() + "_" + request.getFile().getOriginalFilename();
+            String objectName = request.getFile().getOriginalFilename();
 
 
 
