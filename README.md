@@ -62,6 +62,26 @@ Authorization: Basic storion-username:storion-password
 
 ---
 
+#### Validate API Key
+Checks whether a given API key is valid. Used internally by other services.
+
+```
+GET http://localhost:8765/api-key-service/api/v1/keys/validate
+```
+
+**Headers:**
+```
+Authorization: Basic storion-username:storion-password
+X-API-KEY: your-api-key
+```
+
+**Response:**
+```
+200 OK           → key is valid
+401 Unauthorized → key is invalid or missing
+```
+---
+
 ### File Service
 
 All file service endpoints require both Basic Auth and a valid `X-API-KEY` header.
