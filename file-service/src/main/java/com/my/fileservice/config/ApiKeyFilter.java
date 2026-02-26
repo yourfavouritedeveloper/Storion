@@ -27,7 +27,7 @@ public class ApiKeyFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         String apiKey = request.getHeader("X-API-KEY");
-
+        log.info("Received X-API-KEY: {}", apiKey);
         if (apiKey == null) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Missing API key");
@@ -43,11 +43,12 @@ public class ApiKeyFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 filterChain.doFilter(request, response);
             } else {
+
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 response.getWriter().write("Invalid API key");
             }
         } catch (Exception e) {
-
+            log.error("API key validation failed: {}", e.getMessage(), e);
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Invalid API key");
         }

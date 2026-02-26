@@ -18,6 +18,12 @@ public class MinioStorageService {
     @Value("${minio.bucket}")
     private String bucketName;
 
+    @Value("${minio.url}")
+    private String minioUrl;
+
+    @Value("${minio.public-url}")
+    private String minioPublicUrl;
+
     public void upload(String objectName, InputStream stream, long size, String contentType) {
         try {
 
