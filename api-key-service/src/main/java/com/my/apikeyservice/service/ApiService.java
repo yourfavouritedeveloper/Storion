@@ -32,4 +32,10 @@ public class ApiService {
 
         return apiKey;
     }
+
+    public boolean isValid(String apiKey) {
+        return apiRepository.findAll()
+                .stream()
+                .anyMatch(entity -> passwordEncoder.matches(apiKey, entity.getKeyHash()));
+    }
 }
